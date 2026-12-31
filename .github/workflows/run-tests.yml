@@ -74,7 +74,7 @@ jobs:
       - name: Install plugin dependencies
         if: matrix.SPYDER_SOURCE == 'conda'
         shell: bash -l {0}
-        run: conda install --file spyder-unittest/requirements/conda.txt -y
+        run: conda install --file spyder-unittest/requirements/conda.txt -c conda-forge/label/spyder_dev -c conda-forge/label/spyder_kernels_dev -y
       - name: Install test dependencies
         shell: bash -l {0}
         run: conda install --file spyder-unittest/requirements/tests.txt -y
