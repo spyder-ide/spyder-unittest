@@ -30,17 +30,14 @@ from spyder_unittest.unittestplugin import UnitTestPlugin
 # Classes and fixtures copied from spyder/plugins/preferences/tests/conftest.py
 
 class MainWindowMock(QMainWindow):
-    register_shortcut = Mock()
-
     def __init__(self, parent):
         # This import assumes that an QApplication is already running,
         # so we can not put it at the top of the file
         from spyder.plugins.preferences.plugin import Preferences
 
         super().__init__(parent)
+        register_shortcut = Mock()
         self.default_style = None
-        self.widgetlist = []
-        self.thirdparty_plugins = []
         self.shortcut_data = []
         self.prefs_dialog_instance = None
         self._APPLICATION_TOOLBARS = MagicMock()
@@ -50,6 +47,10 @@ class MainWindowMock(QMainWindow):
         # To provide command line options for plugins that need them
         sys_argv = [sys.argv[0]]  # Avoid options passed to pytest
         self._cli_options = get_options(sys_argv)[0]
+
+        # For plugin registration
+        self._INTERNAL_PLUGINS_MAPPING = {}
+        self.is_webengine_available = False
 
         PLUGIN_REGISTRY.reset()
         PLUGIN_REGISTRY.sig_plugin_ready.connect(self.register_plugin)
@@ -115,10 +116,12 @@ class ConfigDialogTester(QWidget):
                         if required not in PLUGIN_REGISTRY:
                             PLUGIN_REGISTRY.plugin_registry[required] = MagicMock()
 
+                    PLUGIN_REGISTRY._update_plugin_info(Plugin)
                     PLUGIN_REGISTRY.register_plugin(self._main, Plugin)
                 else:
                     plugin = Plugin(self._main)
                     preferences = self._main.get_plugin(Plugins.Preferences)
+                    PLUGIN_REGISTRY._update_plugin_info(Plugin)
                     preferences.register_plugin_preferences(plugin)
 
 
