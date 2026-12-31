@@ -14,11 +14,11 @@ jobs:
       fail-fast: false 
       matrix:
         OS: ['ubuntu', 'macos', 'windows']
-        PYTHON_VERSION: ['3.10', '3.11', '3.12']
+        PYTHON_VERSION: ['3.11', '3.13', '3.14']
         SPYDER_SOURCE: ['conda', 'git']
         exclude:
           - OS: ['macos', 'windows']
-            PYTHON_VERSION: ['3.11']
+            PYTHON_VERSION: ['3.13']
     name: ${{ matrix.OS }} py${{ matrix.PYTHON_VERSION }} spyder-from-${{ matrix.SPYDER_SOURCE }}
     runs-on: ${{ matrix.OS }}-latest
     env:
