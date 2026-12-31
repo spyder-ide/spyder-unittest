@@ -16,16 +16,23 @@ jobs:
         OS: ['ubuntu', 'macos', 'windows']
         PYTHON_VERSION: ['3.11', '3.13', '3.14']
         SPYDER_SOURCE: ['conda', 'git']
+        QT_BINDING: ['pyqt6']
         exclude:
           - OS: 'macos'
             PYTHON_VERSION: '3.13'
           - OS: 'windows'
             PYTHON_VERSION: '3.13'
-    name: ${{ matrix.OS }} py${{ matrix.PYTHON_VERSION }} spyder-from-${{ matrix.SPYDER_SOURCE }}
+        include:
+          - OS: 'ubuntu'
+            PYTHON_VERSION: '3.14'
+            SPYDER_SOURCE: 'git'
+            QT_BINDING: 'pyside6'
+    name: ${{ matrix.OS }} py${{ matrix.PYTHON_VERSION }} spyder-from-${{ matrix.SPYDER_SOURCE }}${{ matrix.QT_BINDING == 'pyside6' && ' pyside' || '' }}
     runs-on: ${{ matrix.OS }}-latest
     env:
       CI: True
       PYTHON_VERSION: ${{ matrix.PYTHON_VERSION }}
+      SPYDER_QT_BINDING: ${{ matrix.QT_BINDING }}
     steps:
       - name: Checkout branch
         uses: actions/checkout@v4
@@ -81,6 +88,10 @@ jobs:
       - name: Install plugin
         shell: bash -l {0}
         run: python -m pip install --no-deps spyder-unittest/
+      - name: Install PySide 6
+        if: matrix.QT_BINDING == 'pyside6'
+        shell: bash -l {0}
+        run: python -m pip install pyside6==6.12.0
       - name: Show environment information
         shell: bash -l {0}
         run: |
