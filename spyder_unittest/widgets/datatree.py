@@ -200,7 +200,7 @@ class TestDataView(QTreeView):
                 self.setFirstColumnSpanned(i, index, True)
 
 
-class TestDataModel(QAbstractItemModel, SpyderConfigurationAccessor):
+class TestDataModel(SpyderConfigurationAccessor, QAbstractItemModel):
     """
     Model class storing test results for display.
 
@@ -226,6 +226,7 @@ class TestDataModel(QAbstractItemModel, SpyderConfigurationAccessor):
     def __init__(self, parent=None):
         """Constructor."""
         QAbstractItemModel.__init__(self, parent)
+        SpyderConfigurationAccessor.__init__(self)
         self.abbreviator = Abbreviator()
         self.testresults = []
         try:
