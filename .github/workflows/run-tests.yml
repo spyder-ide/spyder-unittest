@@ -35,7 +35,7 @@ jobs:
       SPYDER_QT_BINDING: ${{ matrix.QT_BINDING }}
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
            path: 'spyder-unittest'
       - name: Install System Packages
@@ -44,7 +44,7 @@ jobs:
           sudo apt-get update --fix-missing
           sudo apt-get install -qq pyqt5-dev-tools libxcb-xinerama0 xterm --fix-missing
       - name: Install Conda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
            miniforge-version: latest
            auto-update-conda: true
@@ -52,7 +52,7 @@ jobs:
            python-version: ${{ matrix.PYTHON_VERSION }} 
       - name: Checkout Spyder from git
         if: matrix.SPYDER_SOURCE == 'git'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: 'spyder-ide/spyder'
           path: 'spyder'
@@ -99,7 +99,7 @@ jobs:
           conda list
       - name: Run tests (Linux)
         if: matrix.OS == 'ubuntu'
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
@@ -109,7 +109,7 @@ jobs:
             xvfb-run --auto-servernum pytest spyder-unittest/spyder_unittest -vv
       - name: Run tests (MacOS)
         if: matrix.OS == 'macos'
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
@@ -119,7 +119,7 @@ jobs:
             pytest spyder-unittest/spyder_unittest -vv
       - name: Run tests (Windows)
         if: matrix.OS == 'windows'
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
