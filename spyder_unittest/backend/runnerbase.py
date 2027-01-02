@@ -15,8 +15,7 @@ import tempfile
 from typing import ClassVar, Optional, TYPE_CHECKING
 
 # Third party imports
-from qtpy.QtCore import (
-    QObject, QProcess, QProcessEnvironment, QTextCodec, Signal)
+from qtpy.QtCore import QObject, QProcess, QProcessEnvironment, Signal
 
 # Local imports
 if TYPE_CHECKING:

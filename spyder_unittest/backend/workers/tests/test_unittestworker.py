@@ -35,8 +35,10 @@ class MyTest(unittest.TestCase):
 @pytest.fixture
 def testresult():
     mock_writer = create_autospec(ZmqStreamWriter)
+    mock_stream = Mock()
+    mock_stream.fileno.return_value = 1
     my_testresult = SpyderTestResult(
-            stream=Mock(), descriptions=True, verbosity=2)
+        stream=mock_stream, descriptions=True, verbosity=2)
     my_testresult.writer = mock_writer
     my_testresult._exc_info_to_string = lambda err, test: 'some exception info'
     return my_testresult
